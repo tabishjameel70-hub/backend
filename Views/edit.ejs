@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <form action="/create" method="post" class="flex flex-col gap-4">
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2">
+                        <label for="title" class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1">
+                            Enter Title
+                        </label>
+                        <input 
+                            id="title"
+                            type="hidden" 
+                            name="old" 
+                            class="w-full bg-zinc-900 text-white placeholder-zinc-500 px-4 py-3 rounded-lg border border-zinc-700 focus:border-purple-500 focus:outline-none transition-colors"
+                            required
+                            disabled
+                            value="<%= filename %>">
+                        >
+                         <input 
+                            id="title"
+                            type="text" 
+                            name="new" 
+                            placeholder="new title" 
+                            class="w-full bg-zinc-900 text-white placeholder-zinc-500 px-4 py-3 rounded-lg border border-zinc-700 focus:border-purple-500 focus:outline-none transition-colors"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="flex justify-end mt-2">
+                    <button 
+                        type="submit" 
+                        class="bg-purple-600 hover:bg-purple-500 text-white font-medium px-6 py-2.5 rounded-lg transition-colors cursor-pointer shadow-md"
+                    >
+                        Save new name
+                    </button>
+                </div>
+
+            </form>
+</body>
+</html>

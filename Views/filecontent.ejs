@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Details</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-zinc-900 text-zinc-100 min-h-screen p-8 flex justify-center items-center">
+
+  <div class="max-w-2xl w-full bg-zinc-800 rounded-xl p-6 border border-zinc-700 shadow-xl space-y-6">
+
+    <!-- Top Bar Navigation -->
+    <div class="flex items-center justify-between border-b border-zinc-700 pb-4">
+
+      <h1 class="text-xl font-semibold text-indigo-400">
+        <%= files.title || files.name || 'File Details' %>
+      </h1>
+
+      <a href="/" class="text-sm text-zinc-400 hover:text-white transition">
+        Back
+      </a>
+
+    </div>
+
+
+    <!-- Main File Content -->
+    <div class="space-y-2">
+
+      <h2 class="text-xs uppercase tracking-wider text-zinc-400 font-medium">
+        Content
+      </h2>
+
+      <div class="bg-zinc-900 p-4 rounded-lg border border-zinc-700/50
+                  text-zinc-200 whitespace-pre-wrap font-mono text-sm">
+
+        <%= typeof files === 'string'
+          ? files
+          : (files.content || files.fileData || JSON.stringify(files, null, 2))
+        %>
+
+      </div>
+
+    </div>
+
+
+    <!-- Nested Object Properties Loop -->
+    <% if (typeof files === 'object' && files !== null) { %>
+
+      <div class="space-y-2 pt-2 border-t border-zinc-700/50">
+
+        <h2 class="text-xs uppercase tracking-wider text-zinc-400 font-medium">
+          Data Breakdown
+        </h2>
+
+        <div class="bg-zinc-900/60 p-4 rounded-lg border border-zinc-700/50
+                    grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+
+          <% Object.keys(files).forEach(function(key) { %>
+
+            <div class="flex flex-col">
+
+              <span class="text-xs text-zinc-500 capitalize">
+                <%= key %>
+              </span>
+
+              <span class="font-medium text-zinc-300">
+
+                <% if (typeof files[key] === 'object' && files[key] !== null) { %>
+
+                  <%= JSON.stringify(files[key]) %>
+
+                <% } else { %>
+
+                  <%= files[key] %>
+
+                <% } %>
+
+              </span>
+
+            </div>
+
+          <% }); %>
+
+        </div>
+
+      </div>
+
+    <% } %>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace | Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom scrollbar for textareas */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0e0f14; }
+    ::-webkit-scrollbar-thumb { background: #2d303e; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f4354; }
+  </style>
+</head>
+<body class="bg-[#0e0f14] text-gray-200 font-sans min-h-screen selection:bg-purple-500/30">
+
+  <!-- Navigation Bar -->
+  <nav class="sticky top-0 z-50 bg-[#15171e]/90 backdrop-blur-md px-6 py-4 flex justify-between items-center border-b border-gray-800/60">
+    <div class="flex items-center gap-3">
+      <!-- Badge from reference image -->
+      <div class="flex items-center gap-2 bg-[#1c1e26] border border-gray-800 px-3 py-1 rounded-full text-xs font-medium text-gray-300">
+        <span class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+        Workspace App
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-6">
+      <div class="text-right hidden sm:block">
+        <span class="block text-sm font-semibold text-white"><%= user.username %></span>
+        <span class="block text-xs text-gray-400"><%= user.email %></span>
+      </div>
+      <!-- Dynamically grabbing the first letter of the username -->
+      <div class="w-10 h-10 bg-[#1c1e26] border border-gray-700 text-purple-400 rounded-full flex items-center justify-center font-bold">
+        <%= user.username.charAt(0).toUpperCase() %>
+      </div>
+      <!-- Logout Button added -->
+      <a href="/logout" class="text-sm font-medium text-gray-400 hover:text-white transition-colors border-l border-gray-700 pl-6">
+        Log out
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Layout -->
+  <main class="max-w-6xl mx-auto my-10 px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+    
+    <!-- Left Column: User Profile -->
+    <aside class="md:col-span-1">
+      <div class="bg-[#15171e] rounded-xl p-6 border border-gray-800/60 shadow-lg">
+        <h2 class="text-2xl font-bold text-white mb-6 tracking-wide">Profile</h2>
+        
+        <div class="flex flex-col gap-5">
+          <div>
+            <label class="block text-xs font-bold text-gray-400 tracking-wide mb-2 uppercase">Full Name</label>
+            <div class="w-full p-3 bg-[#1c1e26] border border-gray-700/50 rounded-lg text-gray-300 text-sm">
+              <%= user.username %>
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-xs font-bold text-gray-400 tracking-wide mb-2 uppercase">Email</label>
+            <div class="w-full p-3 bg-[#1c1e26] border border-gray-700/50 rounded-lg text-gray-300 text-sm">
+              <%= user.email %>
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-xs font-bold text-gray-400 tracking-wide mb-2 uppercase">Password</label>
+            <div class="w-full p-3 bg-[#1c1e26] border border-gray-700/50 rounded-lg text-gray-400 text-sm font-mono tracking-widest">
+              ••••••••••••
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Column: Note Taking -->
+<section class="md:col-span-2">
+      
+      <!-- File Creation Form -->
+      <div class="bg-[#15171e] rounded-xl p-6 border border-gray-800/60 shadow-lg mb-8">
+        <h2 class="text-2xl font-bold text-white mb-6 tracking-wide">Create File</h2>
+        
+        <form action="/save-note" method="post" class="flex flex-col gap-5">
+          <div>
+            <label for="fileName" class="block text-xs font-bold text-gray-400 tracking-wide mb-2 uppercase">File Name</label>
+            <input type="text" id="fileName" name="fileName" placeholder="e.g., project_ideas.txt" required
+                   class="w-full p-3 bg-[#1c1e26] border border-gray-700/50 rounded-lg text-white placeholder-gray-600 text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all">
+          </div>
+          
+          <div>
+            <label for="fileContent" class="block text-xs font-bold text-gray-400 tracking-wide mb-2 uppercase">File Content</label>
+            <textarea id="fileContent" name="fileContent" placeholder="Start typing your file content here..." rows="5" required
+                      class="w-full p-3 bg-[#1c1e26] border border-gray-700/50 rounded-lg text-white placeholder-gray-600 text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-all resize-y"></textarea>
+          </div>
+          
+          <!-- Button styled to match reference -->
+          <button type="submit" class="mt-2 bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-400 hover:to-purple-400 text-white font-semibold rounded-lg px-6 py-3 transition-all shadow-[0_0_15px_rgba(139,92,246,0.2)] hover:shadow-[0_0_20px_rgba(139,92,246,0.4)] self-start flex items-center gap-2">
+            Save File &rarr;
+          </button>
+        </form>
+      </div>
+
+    <!-- Saved Files Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        
+        <% if (typeof files !== 'undefined' && files.length > 0) { %>
+          <!-- Loop for existing files -->
+          <% files.forEach(function(file) { %>
+            <div class="bg-[#15171e] p-5 rounded-xl border border-gray-800/60 shadow-md group hover:border-purple-500/50 transition-colors">
+              <h3 class="font-bold text-white mb-2 truncate"><%= file.fileName %></h3>
+              <p class="text-gray-400 text-sm whitespace-pre-wrap line-clamp-4"><%= file.fileContent %></p>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <!-- Empty Space / Placeholder (Renders ONLY if array is empty) -->
+          <div class="col-span-1 sm:col-span-2 w-full max-w-md mx-auto border border-dashed border-gray-700 rounded-xl min-h-[160px] flex flex-col items-center justify-center text-gray-500 bg-[#15171e]/30 mt-4">
+            <svg class="w-8 h-8 mb-3 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <p class="text-sm font-medium">New file will appear here</p>
+          </div>
+        <% } %>
+
+      </div>
+
+    </section>
+  </main>
+
+</body>
+</html>

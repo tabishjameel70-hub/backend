@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/stylesheets/index.css">
+</head>
+<body>
+    <div class="users p-10 flex flex-wrap gap-4">
+        <% if (Users.length > 0) { %>
+            <% Users.forEach(function(val) { %>
+                <div class="user max-w-72 p-4 bg-zinc-800 rounded-lg">
+                    <div class="w-full h-52 bg-zinc-700 rounded-md overflow-hidden">
+                        <img class="w-full h-full object-cover" src="<%= val.image %>" alt="">
+                    </div>
+                    <h2 class="text-xl text-white tracking-tighter mt-2"><%= val.name %></h2>
+                    <h5 class="text-zinc-500"><%= val.email %></h5>
+                    <div class="flex gap-5 mt-3">
+                        <a class="text-zinc-300" href="/update/<%= val.name%>">edit user</a>
+                        <a class="text-red-500" href="/delete/<%= val.name%>">del user</a>
+                    </div>
+                </div>
+            <% }); %>
+        <% } else { %>
+            <p class="text-zinc-400">No users found yet.</p>
+        <% } %>
+    </div>
+</body>
+</html>
